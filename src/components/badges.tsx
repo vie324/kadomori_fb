@@ -1,16 +1,16 @@
 import type { EvaluationStatus, RecordingStatus } from "@/lib/types";
 
 const RECORDING_LABEL: Record<RecordingStatus, { text: string; cls: string }> = {
-  uploaded: { text: "アップロード済", cls: "bg-slate-100 text-slate-700" },
-  transcribing: { text: "文字起こし中", cls: "bg-blue-100 text-blue-700" },
-  transcribed: { text: "文字起こし完了", cls: "bg-brand-100 text-brand-700" },
-  failed: { text: "失敗", cls: "bg-red-100 text-red-700" },
+  uploaded: { text: "アップロード済", cls: "bg-cream-200 text-charcoal-700" },
+  transcribing: { text: "文字起こし中", cls: "bg-blue-50 text-blue-700" },
+  transcribed: { text: "文字起こし完了", cls: "bg-gold-100 text-gold-800" },
+  failed: { text: "失敗", cls: "bg-red-50 text-red-700" },
 };
 
 const EVAL_LABEL: Record<EvaluationStatus, { text: string; cls: string }> = {
-  ai_draft: { text: "AI下書き", cls: "bg-amber-100 text-amber-700" },
-  admin_review: { text: "レビュー中", cls: "bg-blue-100 text-blue-700" },
-  approved: { text: "承認済み", cls: "bg-brand-100 text-brand-700" },
+  ai_draft: { text: "AI下書き", cls: "bg-amber-50 text-amber-800" },
+  admin_review: { text: "レビュー中", cls: "bg-blue-50 text-blue-700" },
+  approved: { text: "承認済み", cls: "bg-gold-100 text-gold-800 ring-1 ring-gold-300" },
 };
 
 export function RecordingBadge({ status }: { status: RecordingStatus }) {
@@ -25,7 +25,7 @@ export function EvaluationBadge({ status }: { status: EvaluationStatus }) {
 
 export function TypeBadge({ type }: { type: "counseling" | "talk" }) {
   return (
-    <span className="badge bg-slate-100 text-slate-700">
+    <span className="badge border border-gold-200 bg-cream-50 text-charcoal-700">
       {type === "counseling" ? "カウンセリング" : "トーク"}
     </span>
   );

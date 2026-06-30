@@ -57,7 +57,7 @@ export default async function RecordingsPage() {
                   <td className="px-4 py-3 text-right">
                     <Link
                       href={`/recordings/${r.id}`}
-                      className="text-brand-600 hover:underline"
+                      className="text-gold-600 hover:underline"
                     >
                       詳細
                     </Link>

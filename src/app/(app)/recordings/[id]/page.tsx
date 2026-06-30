@@ -39,7 +39,7 @@ export default async function RecordingDetailPage({
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <Link href="/recordings" className="text-sm text-brand-600 hover:underline">
+        <Link href="/recordings" className="text-sm text-gold-600 hover:underline">
           ← 録音一覧へ
         </Link>
         <div className="mt-2 flex items-center gap-3">

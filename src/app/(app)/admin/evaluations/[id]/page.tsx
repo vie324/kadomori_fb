@@ -72,7 +72,7 @@ export default async function ReviewEvaluationPage({
       <div>
         <Link
           href="/admin/evaluations"
-          className="text-sm text-brand-600 hover:underline"
+          className="text-sm text-gold-600 hover:underline"
         >
           ← 評価レビュー一覧へ
         </Link>

@@ -8,15 +8,17 @@ interface NavItem {
   href: string;
   label: string;
   roles: UserRole[];
+  icon: string;
 }
 
 const ITEMS: NavItem[] = [
-  { href: "/dashboard", label: "ダッシュボード", roles: ["staff", "admin", "owner"] },
-  { href: "/recordings", label: "録音", roles: ["staff", "admin", "owner"] },
-  { href: "/results", label: "評価結果", roles: ["staff", "admin", "owner"] },
-  { href: "/admin/evaluations", label: "評価レビュー", roles: ["admin", "owner"] },
-  { href: "/admin/criteria", label: "評価軸の管理", roles: ["admin", "owner"] },
-  { href: "/admin/members", label: "メンバー管理", roles: ["owner"] },
+  { href: "/dashboard", label: "ダッシュボード", roles: ["staff", "admin", "owner"], icon: "◈" },
+  { href: "/recordings", label: "録音", roles: ["staff", "admin", "owner"], icon: "♪" },
+  { href: "/results", label: "評価結果", roles: ["staff", "admin", "owner"], icon: "✦" },
+  { href: "/admin/evaluations", label: "評価レビュー", roles: ["admin", "owner"], icon: "✎" },
+  { href: "/admin/staff", label: "スタッフ記録", roles: ["admin", "owner"], icon: "❖" },
+  { href: "/admin/criteria", label: "評価軸の管理", roles: ["admin", "owner"], icon: "⚖" },
+  { href: "/admin/members", label: "メンバー管理", roles: ["owner"], icon: "✣" },
 ];
 
 const ROLE_LABEL: Record<UserRole, string> = {
@@ -38,34 +40,61 @@ export function Nav({
   const items = ITEMS.filter((i) => i.roles.includes(role));
 
   return (
-    <aside className="flex w-60 flex-col border-r border-slate-200 bg-white">
-      <div className="border-b border-slate-200 p-4">
-        <div className="text-sm font-semibold text-slate-900">{orgName}</div>
-        <div className="mt-1 text-xs text-slate-500">
-          {name}（{ROLE_LABEL[role]}）
+    <aside className="no-print flex w-64 flex-col bg-charcoal-gradient text-cream-100">
+      {/* ブランドヘッダー */}
+      <div className="border-b border-gold-600/20 p-5">
+        <div className="flex items-center gap-2">
+          <span className="text-2xl text-gold-400">❦</span>
+          <span className="font-serif text-base font-semibold tracking-wide text-gold-300">
+            {orgName}
+          </span>
+        </div>
+        <div className="mt-2 flex items-center gap-2">
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-gold-gradient text-xs font-bold text-charcoal-900">
+            {name.slice(0, 1)}
+          </span>
+          <div className="text-xs">
+            <div className="text-cream-100">{name}</div>
+            <div className="text-gold-400/70">{ROLE_LABEL[role]}</div>
+          </div>
         </div>
       </div>
-      <nav className="flex-1 space-y-1 p-2">
-        {items.map((item) => {
+
+      <nav className="flex-1 space-y-1 p-3">
+        {items.map((item, i) => {
           const active =
             pathname === item.href || pathname.startsWith(item.href + "/");
           return (
             <Link
               key={item.href}
               href={item.href}
-              className={`block rounded-md px-3 py-2 text-sm font-medium ${
+              style={{ animationDelay: `${i * 40}ms` }}
+              className={`group flex animate-fade-in-up items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
                 active
-                  ? "bg-brand-50 text-brand-700"
-                  : "text-slate-600 hover:bg-slate-50"
+                  ? "bg-gold-gradient text-charcoal-900 shadow-gold"
+                  : "text-cream-100/70 hover:bg-white/5 hover:text-gold-300"
               }`}
             >
+              <span
+                className={`text-base ${active ? "text-charcoal-800" : "text-gold-400/80 group-hover:text-gold-300"}`}
+              >
+                {item.icon}
+              </span>
               {item.label}
             </Link>
           );
         })}
       </nav>
-      <form action="/auth/signout" method="post" className="border-t border-slate-200 p-2">
-        <button type="submit" className="btn-secondary w-full">
+
+      <form
+        action="/auth/signout"
+        method="post"
+        className="border-t border-gold-600/20 p-3"
+      >
+        <button
+          type="submit"
+          className="w-full rounded-lg border border-gold-600/30 px-3 py-2 text-sm text-cream-100/80 transition-colors hover:border-gold-400 hover:text-gold-300"
+        >
           ログアウト
         </button>
       </form>

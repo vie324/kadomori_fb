@@ -54,7 +54,7 @@ function Section({
             <Link
               key={r.id}
               href={`/admin/evaluations/${r.id}`}
-              className="card flex items-center justify-between hover:border-brand-300"
+              className="card flex items-center justify-between hover:border-gold-300"
             >
               <div>
                 <div className="font-medium text-slate-900">

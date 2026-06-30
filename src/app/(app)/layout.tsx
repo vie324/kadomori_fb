@@ -18,7 +18,9 @@ export default async function AppLayout({
   return (
     <div className="flex min-h-screen">
       <Nav role={user.role} name={user.name} orgName={org?.name ?? "店舗"} />
-      <main className="flex-1 overflow-x-hidden bg-slate-50 p-6">{children}</main>
+      <main className="flex-1 animate-fade-in overflow-x-hidden p-6 md:p-8">
+        <div className="mx-auto max-w-5xl">{children}</div>
+      </main>
     </div>
   );
 }

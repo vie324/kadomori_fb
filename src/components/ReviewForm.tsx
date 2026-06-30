@@ -205,7 +205,7 @@ export function ReviewForm({
                         onClick={() => patchItem(it.id, { admin_action: a })}
                         className={`badge cursor-pointer ${
                           it.admin_action === a
-                            ? "bg-brand-600 text-white"
+                            ? "bg-gold-600 text-white"
                             : "bg-slate-100 text-slate-600"
                         }`}
                       >
@@ -241,7 +241,7 @@ export function ReviewForm({
         </div>
       )}
       {approved && (
-        <div className="rounded-md border border-brand-200 bg-brand-50 p-3 text-sm text-brand-700">
+        <div className="rounded-md border border-gold-200 bg-gold-50 p-3 text-sm text-gold-700">
           この評価は承認済みです。スタッフに公開されています。
         </div>
       )}

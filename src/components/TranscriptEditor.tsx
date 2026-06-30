@@ -103,7 +103,7 @@ export function TranscriptEditor({
         <button onClick={save} className="btn-primary" disabled={saving}>
           {saving ? "保存中..." : "文字起こしを保存"}
         </button>
-        {saved && <span className="text-sm text-brand-600">保存しました</span>}
+        {saved && <span className="text-sm text-gold-600">保存しました</span>}
       </div>
     </div>
   );

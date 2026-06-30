@@ -50,9 +50,15 @@ export default function SignupPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
-      <div className="card w-full max-w-md">
-        <h1 className="text-xl font-bold text-slate-900">店舗の新規登録</h1>
-        <p className="mt-1 text-sm text-slate-600">
+      <div className="card w-full max-w-md animate-fade-in-up">
+        <div className="mb-2 flex flex-col items-center">
+          <span className="text-3xl text-gold-400">❦</span>
+          <div className="mt-2 h-px w-12 bg-gold-gradient" />
+        </div>
+        <h1 className="text-center text-xl font-bold text-charcoal-900">
+          店舗の新規登録
+        </h1>
+        <p className="mt-1 text-center text-sm text-charcoal-700/70">
           登録した方がオーナーになります。
         </p>
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -102,7 +108,7 @@ export default function SignupPage() {
         </form>
         <p className="mt-4 text-center text-sm text-slate-600">
           すでにアカウントをお持ちの方は{" "}
-          <Link href="/login" className="text-brand-600 hover:underline">
+          <Link href="/login" className="text-gold-600 hover:underline">
             ログイン
           </Link>
         </p>

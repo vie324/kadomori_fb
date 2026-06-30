@@ -44,7 +44,7 @@ export default async function CriteriaListPage() {
             <Link
               key={c.id}
               href={`/admin/criteria/${c.id}`}
-              className="card flex items-center justify-between hover:border-brand-300"
+              className="card flex items-center justify-between hover:border-gold-300"
             >
               <div className="flex items-center gap-3">
                 <TypeBadge type={c.type} />
@@ -54,7 +54,7 @@ export default async function CriteriaListPage() {
               <span
                 className={`badge ${
                   c.is_active
-                    ? "bg-brand-100 text-brand-700"
+                    ? "bg-gold-100 text-gold-700"
                     : "bg-slate-100 text-slate-500"
                 }`}
               >

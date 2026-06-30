@@ -32,8 +32,14 @@ export default function LoginPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
-      <div className="card w-full max-w-md">
-        <h1 className="text-xl font-bold text-slate-900">ログイン</h1>
+      <div className="card w-full max-w-md animate-fade-in-up">
+        <div className="mb-2 flex flex-col items-center">
+          <span className="text-3xl text-gold-400">❦</span>
+          <div className="mt-2 h-px w-12 bg-gold-gradient" />
+        </div>
+        <h1 className="text-center text-xl font-bold text-charcoal-900">
+          ログイン
+        </h1>
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
             <label className="label">メールアドレス</label>
@@ -62,7 +68,7 @@ export default function LoginPage() {
         </form>
         <p className="mt-4 text-center text-sm text-slate-600">
           店舗の新規登録は{" "}
-          <Link href="/signup" className="text-brand-600 hover:underline">
+          <Link href="/signup" className="text-gold-600 hover:underline">
             こちら
           </Link>
         </p>

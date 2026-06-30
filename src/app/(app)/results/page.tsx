@@ -58,7 +58,7 @@ export default async function ResultsPage() {
             <Link
               key={r.id}
               href={`/results/${r.id}`}
-              className="card flex items-center justify-between hover:border-brand-300"
+              className="card flex items-center justify-between hover:border-gold-300"
             >
               <div>
                 <div className="font-medium text-slate-900">
@@ -71,7 +71,7 @@ export default async function ResultsPage() {
                 </div>
               </div>
               <div className="text-right">
-                <div className="text-2xl font-bold text-brand-600">
+                <div className="text-2xl font-bold text-gold-600">
                   {r.total_score ?? "-"}
                 </div>
                 <div className="text-xs text-slate-400">/ 100</div>
