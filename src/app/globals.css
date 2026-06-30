@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #faf7f0;
+  --foreground: #211d17;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 100% -10%, rgba(212, 175, 55, 0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(184, 134, 11, 0.06), transparent 55%),
+    var(--background);
+  color: var(--foreground);
+  font-feature-settings: "palt";
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  /* ボタン */
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn relative overflow-hidden text-charcoal-900 shadow-gold;
+    background-image: linear-gradient(135deg, #d4af37 0%, #c9a227 45%, #b8860b 100%);
+  }
+  .btn-primary:hover:not(:disabled) {
+    @apply -translate-y-0.5 shadow-gold-lg;
+  }
+  .btn-secondary {
+    @apply btn border border-gold-200 bg-white/80 text-charcoal-800 backdrop-blur hover:border-gold-400 hover:bg-white hover:shadow-soft;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 hover:-translate-y-0.5;
+  }
+
+  /* カード */
+  .card {
+    @apply rounded-xl border border-gold-100 bg-white/90 p-5 shadow-soft backdrop-blur-sm transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:border-gold-300 hover:shadow-gold;
+  }
+
+  /* 入力 */
+  .input {
+    @apply w-full rounded-lg border border-gold-200 bg-white/90 px-3 py-2 text-sm text-charcoal-900 transition-colors placeholder:text-charcoal-700/40 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-300/40;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-charcoal-800;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  /* ゴールドの区切り線・見出し装飾 */
+  .gold-rule {
+    @apply h-px w-full bg-gradient-to-r from-gold-300/0 via-gold-400/60 to-gold-300/0;
+  }
+  .heading-accent {
+    @apply relative pl-3 before:absolute before:left-0 before:top-1 before:h-[1.1em] before:w-1 before:rounded-full before:bg-gold-gradient;
+  }
+}
+
+/* 印刷（PDF保存）用スタイル */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .card {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}
